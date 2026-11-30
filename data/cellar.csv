@@ -17,7 +17,6 @@ Inventory,Clos Cibonne Tibouren Côtes de Provence Cru Classé,2023,rose,"Tibour
 Inventory,Clos de la Roilette Cuvée Tardive Fleurie,2023,red,Gamay,Clos de la Roilette,France,Beaujolais,,750ml,2,31.81,63.62,0.0,0.0,2025–2032,
 Inventory,Clos de la Roilette La Griffe du Marquis Fleurie,2021,red,Gamay,Clos de la Roilette,France,Beaujolais,,750ml,3,40.12,120.36,0.0,0.0,2023–2029,
 Inventory,Damilano 1752 Cannubi Barolo Riserva,2016,red,Nebbiolo,Damilano,Italy,Piedmont,,750ml,1,320.04,320.04,,,2025–2050,Gift
-Inventory,Damilano Lecinquevigne Barolo,2021,red,Nebbiolo,Damilano,Italy,Piedmont,,750ml,1,,,,,2028–2046,
 Inventory,DAOU Reserve Paso Robles Willow Creek District Reserve Cabernet Sauvignon,2021,red,Cabernet Sauvignon,Daou,United States,California,,750ml,1,,,,,2025–2035,Gift
 Inventory,DC Flynt MW Kirkland Signature Series Stags Leap District Napa Valley Cabernet Sauvignon,2023,red,Cabernet Sauvignon,DC Flynt MW,United States,California,,750ml,1,,,,,2025–2038,
 Inventory,DeLille Cellars Chaleur Blanc,2023,white,"Sauvignon Blanc, Sémillon",DeLille Cellars,United States,Washington,,750ml,2,33.44,66.88,,,2024–2028,
@@ -27,7 +26,7 @@ Inventory,Domaine Exeterra Et Si? Alsace Sylvaner,2023,white,Sylvaner,Domaine Ex
 Inventory,Domaine Exeterra Exogene Pinot Noir,2023,red,Pinot Noir,Domaine Exeterra,France,Alsace,,750ml,1,,,,,2025–2035,
 Inventory,Domaine Tollot-Beaut Chorey-Lès-Beaune,2012,red,Pinot Noir,Domaine Tollot-Beaut,France,Burgundy,,750ml,1,60.63,60.63,,,2014–2020,
 Inventory,Dominique Piron Chiroubles,2025,red,Gamay,Dominique Piron,France,Beaujolais,,750ml,1,,,,,2026–2031,
-Inventory,Emeritus Hallberg Ranch Pinot Noir,2021,red,Pinot Noir,Emeritus Vineyards,United States,California,,750ml,2,53.43,106.86,,,2024–2031,
+Inventory,Emeritus Hallberg Ranch Pinot Noir,2021,red,Pinot Noir,Emeritus Vineyards,United States,California,,750ml,1,53.43,53.43,,,2024–2031,
 Inventory,Emilio Moro Malleolus,2022,red,Tempranillo,Emilio Moro,Spain,Castilla y Leon,,750ml,1,48.16,48.16,,,2027–2037,Gift
 Inventory,Fanti Vallocchio Brunello di Montalcino,2021,red,Sangiovese,Fanti,Italy,Tuscany,,750ml,1,,,,,2028–2046,
 Inventory,Frédéric Berne Aux Bruyères Régnié,2022,red,Gamay Noir,Frédéric Berne,France,,,750ml,1,27.04,27.04,0.0,0.0,2023–2028,
@@ -43,7 +42,6 @@ Inventory,Kirkland Signature Saint-Emilion Grand Cru,2023,red,"Merlot, Cabernet 
 Inventory,Kirkland Signature Suscol Vineyard Napa Valley Cabernet Sauvignon,2021,red,Cabernet Sauvignon,Kirkland,United States,California,,750ml,1,,,18.0,18.0,2024–2029,
 Inventory,Kirkland Vacqueyras,2022,red,"Grenache Noir, Grenache, Syrah/Shiraz, Mourvèdre",Kirkland,France,Rhone,,750ml,1,,,10.0,10.0,2024–2030,
 Inventory,La Bastide Blanche Bandol Rosé,2023,rose,"Grenache, Mourvèdre",La Bastide Blanche,France,Provence,,750ml,1,25.83,25.83,,,2024–2026,
-Inventory,Le Strette Barolo,2020,red,Nebbiolo,Le Strette,Italy,Piedmont,,750ml,1,,,,,2027–2045,
 Inventory,Le Strette Corini - Pallaretta Barolo,2019,red,Nebbiolo,Le Strette,Italy,Piedmont,,750ml,1,75.23,75.23,,,2027–2040,
 Inventory,Lightwell Survey The Weird Ones Are Wolves Shenandoah Valley Red,2019,red,"Riesling, Petit Manseng, Cabernet Franc, Syrah/Shiraz",Early Mountain Vineyards,United States,,,750ml,1,,,,,2022–2029,
 Inventory,Lukas van Loggerenberg High Hopes Swartland Red Blend,2023,red,"Cinsault, Grenache Noir, Syrah/Shiraz",Lukas Van Loggerenberg Wines,South Africa,Coastal Region,,750ml,1,,,,,2025–2030,
@@ -61,8 +59,8 @@ Inventory,Ridge Geyserville,2023,red,"Carignan, Zinfandel, Petite Sirah, Alicant
 Inventory,Ridge Lytton Estate Vineyard Syrah Grenache Mataro,2023,red,"Viognier, Mataro, Grenache Noir, Grenache, Syrah/Shiraz",Ridge Vineyards,United States,California,,750ml,1,,,,,2026–2038,
 Inventory,Ridge Mancini Ranch ,2023,red,"Zinfandel, Alicante Bouschet, Carignane",Ridge Vineyards,United States,California,,750ml,1,,,,,2026–2034,
 Inventory,Ridge Monte Bello,2023,red,"Merlot, Petit Verdot, Cabernet Sauvignon, Cabernet Franc",Ridge Vineyards,United States,California,,750ml,1,266.82,266.82,,,2038–2065,
-Inventory,Ridge San Lorenzo,2023,red,"Zinfandel, Petite Sirah, Alicante Bouschet, Red Blend",Ridge Vineyards,United States,California,,750ml,3,43.0,129.0,,,2025–2033,
-Inventory,Ridge Sandy Lane Carignane,2024,red,Carignane,Ridge Vineyards,United States,California,,750ml,3,38.17,114.51,,,2026–2036,
+Inventory,Ridge San Lorenzo,2023,red,"Zinfandel, Petite Sirah, Alicante Bouschet, Red Blend",Ridge Vineyards,United States,California,,750ml,2,43.0,86.0,,,2025–2033,
+Inventory,Ridge Sandy Lane Carignane,2024,red,Carignane,Ridge Vineyards,United States,California,,750ml,2,38.17,76.34,,,2026–2036,
 Inventory,Ridge Stone Ranch Zinfandel,2023,red,"Zinfandel, Petite Sirah",Ridge Vineyards,United States,California,,750ml,2,,,,,2025–2035,
 Inventory,Ridge Vineyards Planchon Zinfandel,2023,red,"Barbera, Merlot, Zinfandel",Ridge Vineyards,United States,California,,750ml,1,,,,,2025–2035,
 Inventory,Saperavi MarmeNiko,2023,red,Saperavi,MARMENKO,United States,Georgia,,750ml,1,,,,,2027–2038,
@@ -80,3 +78,4 @@ Inventory,Château Tour Saint Christophe Saint-Émilion Grand Cru,2022,red,"Merl
 Inventory,La Chaume des Lies Bouzeron Aligoté,2023,white,Aligoté,La Chaume des Lies,France,Burgundy,,750ml,1,,,,,2024–2028,
 Inventory,Les Bertrand Cuvée du Chaos Fleurie,2024,red,Gamay,Les Bertrand,France,Beaujolais,,750ml,1,,,,,2025–2031,
 Inventory,Domaine Notre Dame des Pallières Les Mourres Gigondas,2024,red,"Grenache Noir, Syrah/Shiraz, Mourvèdre",Notre Dame des Pallières,France,Rhone,,750ml,1,,,,,2027–2038,
+Inventory,Artemis Karamolegos Winery Nykteri Santorini Reserve,2022,white,Assyrtiko,Artemis Karamolegos Winery,Greece,Aegean Islands,,750ml,1,,,,,2024–2032,
