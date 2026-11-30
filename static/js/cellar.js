@@ -60,25 +60,36 @@
     "United States",
   ];
 
-  function grapePrimaryOf(grapes) {
-    let s = String(grapes == null ? "" : grapes).trim();
-    if (!s) return "";
-    const slash = s.indexOf("/");
-    if (slash !== -1) s = s.slice(0, slash).trim();
-    s = s.replace(/\s+field\s+blend$/i, "").trim();
-    s = s.replace(/\s+blend$/i, "").trim();
-    return s;
+  // InVintory exports list every grape, comma-separated ("Merlot, Cabernet
+  // Franc, Red Blend"), with synonyms after a slash ("Syrah/Shiraz"). Split
+  // that into single grape names and drop generic blend labels.
+  const GENERIC_GRAPE = /^(?:(?:bordeaux\s+)?(?:red|white|ros[eé])\s+)?(?:field\s+)?blends?$/i;
+
+  function grapeListOf(grapes) {
+    const out = [];
+    String(grapes == null ? "" : grapes)
+      .split(",")
+      .forEach((part) => {
+        let g = part.trim();
+        const slash = g.indexOf("/");
+        if (slash !== -1) g = g.slice(0, slash).trim();
+        if (!g || GENERIC_GRAPE.test(g)) return;
+        g = g.replace(/\s+(?:field\s+)?blends?$/i, "").trim();
+        if (g && !out.includes(g)) out.push(g);
+      });
+    return out;
   }
 
   bottles.forEach((b, i) => {
-    b.grapePrimary = grapePrimaryOf(b.grapes);
+    b.grapeList = grapeListOf(b.grapes);
+    b.grapePrimary = b.grapeList[0] || "";
     b._id = i;
   });
   let openId = null;
 
   const COUNTRY_CHIPS = [...new Set(bottles.map((b) => String(b.country || "").trim()).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b));
-  const GRAPE_CHIPS = [...new Set(bottles.map((b) => b.grapePrimary).filter(Boolean))]
+  const GRAPE_CHIPS = [...new Set(bottles.flatMap((b) => b.grapeList))]
     .sort((a, b) => a.localeCompare(b));
 
   let status = "all";
@@ -145,20 +156,31 @@
     return i === -1 ? COUNTRY_ORDER.length : i;
   }
 
-  function matchesStatus(b) {
+  // Ready now and Hold follow the drink window, the same rule as the Drink /
+  // Hold badge on each row. InVintory exports leave ready_now and special
+  // blank, so those fields only refine the result when they are set.
+  function matchesStatus(b, id) {
+    if (id === "all") return true;
     const special = specialOf(b);
-    if (status === "all") return true;
-    if (status === "ready") return b.ready_now === "yes" && special !== "vault" && special !== "hold";
-    if (status === "hold") return special === "hold" || b.ready_now === "not_yet";
-    if (status === "vault") return special === "vault";
-    if (status === "drink_soon") return special === "drink_soon";
-    if (status === "sentimental") return special === "sentimental";
+    const drink = drinkStatus(b).id;
+    if (id === "ready") return drink === "drink" && special !== "vault" && special !== "hold";
+    if (id === "hold") return drink === "hold" || special === "hold";
+    if (id === "vault") return special === "vault";
+    if (id === "drink_soon") return special === "drink_soon";
+    if (id === "sentimental") return special === "sentimental";
     return true;
   }
 
+  function fold(s) {
+    return String(s == null ? "" : s)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
   function haystack(b) {
-    return [
-      b.vintage,
+    return fold([
+      b.vintage || "NV",
       b.producer,
       b.wine_name,
       b.wine_type,
@@ -170,19 +192,17 @@
       b.story,
       b.special,
       SPECIAL_LABELS[specialOf(b)] || "",
-    ]
-      .join(" ")
-      .toLowerCase();
+    ].join(" "));
   }
 
   function visibleBottles() {
-    const q = query.trim().toLowerCase();
+    const q = fold(query.trim());
     return bottles
       .filter((b) => {
-        if (!matchesStatus(b)) return false;
+        if (!matchesStatus(b, status)) return false;
         if (type !== "all" && typeOf(b) !== type) return false;
         if (country !== "all" && String(b.country || "").trim() !== country) return false;
-        if (grape !== "all" && b.grapePrimary !== grape) return false;
+        if (grape !== "all" && !b.grapeList.includes(grape)) return false;
         if (q && !haystack(b).includes(q)) return false;
         return true;
       })
@@ -190,6 +210,7 @@
   }
 
   function yearOf(v) {
+    if (v == null || v === "") return null; // Number(null) is 0, which read as "past"
     const n = Number(v);
     return Number.isFinite(n) ? n : null;
   }
@@ -250,7 +271,8 @@
     };
 
     const rack = group("The rack");
-    STATUS_CHIPS.forEach((chip) => {
+    // Hide hand-tagged chips (Vault, Drink soon, ...) that no bottle carries.
+    STATUS_CHIPS.filter((chip) => chip.id === "all" || chip.id === status || bottles.some((b) => matchesStatus(b, chip.id))).forEach((chip) => {
       make(rack, chip.id, chip.label, status === chip.id && (chip.id !== "all" || (type === "all" && country === "all" && grape === "all")), "chip-" + chip.id, () => {
         if (chip.id === "all") {
           status = "all";
@@ -298,7 +320,7 @@
     const place = placeLine(b);
     const open = openId === b._id;
     const typeLabel = TYPE_LABELS[typeOf(b)] || "";
-    const meta = [typeLabel, b.grapePrimary || b.grapes || "", b.size || ""].filter(Boolean).join(" · ");
+    const meta = [typeLabel, b.grapeList.join(", ") || b.grapes || "", b.size || ""].filter(Boolean).join(" · ");
     let detail = "";
     if (open) {
       const bits = [];
