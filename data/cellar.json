@@ -1758,5 +1758,27 @@
     "status": "in_cellar",
     "as_of": "2026-11-30",
     "source": "invintory_partial_2026-11-30"
+  },
+  {
+    "vintage": 2017,
+    "producer": "Heitz Cellar",
+    "wine_name": "Heitz Cellar Martha's Vineyard Cabernet Sauvignon",
+    "wine_type": "red",
+    "grapes": "Cabernet Sauvignon",
+    "country": "United States",
+    "region": "California",
+    "subregion": "",
+    "size": "750ml",
+    "qty": 1,
+    "drink_start": 2024,
+    "drink_end": 2039,
+    "ready_now": "",
+    "special": "",
+    "story": "",
+    "market_usd": null,
+    "tags": "",
+    "status": "in_cellar",
+    "as_of": "2026-12-14",
+    "source": "invintory_partial_2026-12-14"
   }
 ]
