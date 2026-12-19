@@ -133,6 +133,17 @@
       "landings": 1,
       "source": "logbook",
       "home": false
+    },
+    {
+      "ident": "KLWM",
+      "name": "Lawrence Municipal",
+      "city": "Lawrence",
+      "state": "MA",
+      "lat": 42.717201,
+      "lng": -71.123398,
+      "landings": 1,
+      "source": "logbook",
+      "home": false
     }
   ]
 }
