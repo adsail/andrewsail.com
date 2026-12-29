@@ -62,7 +62,28 @@
         </main>
     </div>
     <script>
-      window.CELLAR = {{ (index .Site.Data "cellar") | jsonify | safeJS }};
+      {{- /* Publish every field except market_usd, and drop the "Gift" tag. data/cellar.json itself is unchanged. */ -}}
+      {{- $public := slice -}}
+      {{- range index .Site.Data "cellar" -}}
+        {{- $row := dict -}}
+        {{- range $k, $v := . -}}
+          {{- if ne $k "market_usd" -}}
+            {{- if eq $k "tags" -}}
+              {{- $kept := slice -}}
+              {{- range split (string $v) "," -}}
+                {{- $t := strings.TrimSpace . -}}
+                {{- if and (ne $t "") (ne (lower $t) "gift") -}}
+                  {{- $kept = $kept | append $t -}}
+                {{- end -}}
+              {{- end -}}
+              {{- $v = delimit $kept ", " -}}
+            {{- end -}}
+            {{- $row = merge $row (dict $k $v) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $public = $public | append $row -}}
+      {{- end -}}
+      window.CELLAR = {{ $public | jsonify | safeJS }};
     </script>
     <script src="{{ "js/map-theme.js" | relURL }}"></script>
     <script src="{{ "js/cellar.js" | relURL }}?v=geo9"></script>

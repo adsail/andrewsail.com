@@ -1,7 +1,6 @@
 baseURL = "https://www.andrewsail.com"
 languageCode = "en-us"
 title = "Andrew Sail"
-theme = "dimension"
 googleAnalytics = "UA-133951519-1"
 
 [deployment]
@@ -16,3 +15,19 @@ cloudFrontDistributionID = "E636FZZQVOSRQ"
 source = "data"
 target = "data"
 includeFiles = ["/**.json"]
+
+# Drop the theme's unused Netlify CMS files (static/admin) from the build.
+# Importing the theme explicitly lets this site filter that theme mount,
+# so the theme is imported here instead of with a top-level theme line.
+[[module.imports]]
+path = "dimension"
+[[module.imports.mounts]]
+source = "archetypes"
+target = "archetypes"
+[[module.imports.mounts]]
+source = "layouts"
+target = "layouts"
+[[module.imports.mounts]]
+source = "static"
+target = "static"
+excludeFiles = "admin/**"
