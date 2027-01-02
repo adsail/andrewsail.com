@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html{{ if or (eq .Section "flying") (eq .Section "cellar") }} lang="en"{{ end }}>
 <head>
     <title>{{ .Params.Title | default "Title" }}</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1{{ if not (or (eq .Section "flying") (eq .Section "cellar")) }}, user-scalable=no{{ end }}" />
     <link rel="stylesheet" href="{{ "assets/css/main.css" | absURL }}"/>
     <link rel="canonical" href="{{ .Permalink }}">
     <noscript><link rel="stylesheet" href="{{ "assets/css/noscript.css" | absURL }}"/></noscript>
@@ -11,4 +11,9 @@
         :root{--site-background : url("{{ .Params.background | default "images/bg.jpg" | absURL }}")};
     </style> 
     {{ template "_internal/google_analytics.html" . }}
+{{ if or (eq .Section "flying") (eq .Section "cellar") }}
+    <link rel="stylesheet" href="{{ "css/collection-fonts.css" | relURL }}"/>
+    <link rel="stylesheet" href="{{ "css/collection.css" | relURL }}"/>
+    <style>:root { --site-background: url("{{ if eq .Section "flying" }}/images/flying-background.webp{{ else }}/images/cellar-background.webp{{ end }}"); }</style>
+    {{ end }}
 </head>

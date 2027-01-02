@@ -1,0 +1,23 @@
+<div class="col-brand">
+    <nav class="col-breadcrumb" aria-label="Breadcrumb">
+        <a class="map-home" href="/">Andrew Sail</a>
+        <span aria-hidden="true">/</span>
+        <a class="map-home" href="{{ if eq .Section "flying" }}/flying/{{ else }}/cellar/{{ end }}">{{ if eq .Section "flying" }}Flying{{ else }}Cellar{{ end }}</a>
+    </nav>
+    <div class="col-brand__actions">
+        {{ if eq .Section "flying" }}
+        <a class="col-cross" href="/cellar/wines/">Wines <span aria-hidden="true">→</span></a>
+        {{ else }}
+        <a class="col-cross" href="/flying/airports/">Airports <span aria-hidden="true">→</span></a>
+        {{ end }}
+        <button type="button" class="map-theme" id="map-theme" aria-label="Switch to light mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+                <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M12 3v1.5M12 19.5V21M4.93 4.93l1.06 1.06M18.01 18.01l1.06 1.06M3 12h1.5M19.5 12H21M4.93 19.07l1.06-1.06M18.01 5.99l1.06-1.06"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M15.5 4.2A8.2 8.2 0 1 0 19.8 15 6.4 6.4 0 0 1 15.5 4.2z"/>
+            </svg>
+        </button>
+    </div>
+</div>

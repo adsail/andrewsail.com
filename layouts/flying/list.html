@@ -1,6 +1,6 @@
 {{ partial "header.html" . }}
 
-<body class="is-preload">
+<body class="is-preload collection-landing">
 
     <!-- Wrapper -->
         <div id="wrapper">
@@ -8,9 +8,9 @@
             <!-- Header -->
                 <header id="header">
                     <div class="logo">
-                        <a href="/">
+                        <a href="/" aria-label="Andrew Sail home">
                             <span class="icon">
-                                <img src="{{ .Params.logo }}">
+                                <img src="{{ .Params.logo }}" alt="">
                             </span>
                         </a>
                     </div>
@@ -22,6 +22,10 @@
                                 {{ .Params.description }}
                             </p>
                             {{ end }}
+                            {{ $airports := .Site.Data.airports.airports }}
+                                {{ $landings := 0 }}
+                                {{ range $airports }}{{ $landings = add $landings (.landings | default 0) }}{{ end }}
+                                <p class="collection-summary">{{ len $airports }} airports · {{ $landings }} landings</p>
                         </div>
                     </div>
                     <nav>
@@ -41,6 +45,7 @@
                             {{ end }}
                         </ul>
                     </nav>
+                    <div class="collection-cross"><a href="/">Andrew Sail home</a><a href="/cellar/">Cellar →</a></div>
                 </header>
 
             <!-- Main -->

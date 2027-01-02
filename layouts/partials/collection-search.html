@@ -1,0 +1,6 @@
+<div class="map-search">
+    <label class="col-sr-only" for="{{ .id }}">{{ .label }}</label>
+    <svg class="col-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+    <input id="{{ .id }}" type="search" placeholder="{{ .label }}" autocomplete="off" enterkeyhint="search" aria-controls="{{ .controls }}" />
+    <button type="button" class="col-search-clear" data-clear="{{ .id }}" aria-label="Clear search" hidden>×</button>
+</div>

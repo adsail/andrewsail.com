@@ -19,6 +19,9 @@
   const countEl = document.getElementById("cellar-count");
   const toggleEl = document.getElementById("cellar-filters-toggle");
   const sortEl = document.getElementById("cellar-sort");
+  const quickEl = document.getElementById("cellar-quick");
+  const activeEl = document.getElementById("cellar-active");
+  const ui = window.AndrewSailCollection;
 
   const TYPE_LABELS = {
     red: "Red",
@@ -226,7 +229,7 @@
 
   const NOW_YEAR = new Date().getFullYear();
   const DRINK_STATUS = {
-    drink: { id: "drink", label: "Drink" },
+    drink: { id: "drink", label: "Ready now" },
     hold: { id: "hold", label: "Hold" },
     past: { id: "past", label: "Past" },
   };
@@ -247,33 +250,47 @@
 
   function renderChips() {
     chipsEl.innerHTML = "";
-    const make = (parent, id, label, on, extra, click) => {
+    quickEl.innerHTML = "";
+    activeEl.innerHTML = "";
+    const make = (parent, key, label, on, extra, click) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = label;
+      btn.dataset.focus = "wine-" + key;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
       if (extra) btn.classList.add(extra);
       if (on) btn.classList.add("is-on");
       btn.addEventListener("click", click);
       parent.appendChild(btn);
+      return btn;
     };
-    const group = (title) => {
+    const group = (title, parent = chipsEl) => {
       const wrap = document.createElement("div");
       wrap.className = "map-chip-group";
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", title);
       const lab = document.createElement("p");
       lab.className = "map-chip-group__label";
       lab.textContent = title;
+      lab.hidden = parent === quickEl;
       const row = document.createElement("div");
       row.className = "map-chip-row";
       wrap.appendChild(lab);
       wrap.appendChild(row);
-      chipsEl.appendChild(wrap);
+      parent.appendChild(wrap);
       return row;
     };
+    const addCount = (btn, count) => {
+      const c = document.createElement("span");
+      c.className = "col-chip-count";
+      c.textContent = String(count);
+      btn.appendChild(document.createTextNode(" "));
+      btn.appendChild(c);
+    };
 
-    const rack = group("The rack");
-    // Hide hand-tagged chips (Vault, Drink soon, ...) that no bottle carries.
+    const rack = group("The rack", quickEl);
     STATUS_CHIPS.filter((chip) => chip.id === "all" || chip.id === status || bottles.some((b) => matchesStatus(b, chip.id))).forEach((chip) => {
-      make(rack, chip.id, chip.label, status === chip.id && (chip.id !== "all" || (type === "all" && country === "all" && grape === "all")), "chip-" + chip.id, () => {
+      const btn = make(rack, "status-" + chip.id, chip.label, chip.id === "all" ? status === "all" : status === chip.id, "chip-" + chip.id, () => {
         if (chip.id === "all") {
           status = "all";
           type = "all";
@@ -284,11 +301,24 @@
         }
         render();
       });
+      // Match the existing meaning of All: selected only when no chip filters apply.
+      if (chip.id === "all") {
+        const all = status === "all" && type === "all" && country === "all" && grape === "all";
+        btn.classList.toggle("is-on", all);
+        btn.setAttribute("aria-pressed", all ? "true" : "false");
+      }
+      addCount(btn, bottles.filter((b) =>
+        matchesStatus(b, chip.id) &&
+        (type === "all" || typeOf(b) === type) &&
+        (country === "all" || String(b.country || "").trim() === country) &&
+        (grape === "all" || b.grapeList.includes(grape)) &&
+        (!query.trim() || haystack(b).includes(fold(query.trim())))
+      ).length);
     });
 
     const types = group("Type");
     TYPE_CHIPS.forEach((chip) => {
-      make(types, chip.id, chip.label, type === chip.id, "chip-type-" + chip.id, () => {
+      make(types, "type-" + chip.id, chip.label, type === chip.id, "chip-type-" + chip.id, () => {
         type = type === chip.id ? "all" : chip.id;
         render();
       });
@@ -296,19 +326,85 @@
 
     const countries = group("Country");
     COUNTRY_CHIPS.forEach((name) => {
-      make(countries, name, name, country === name, null, () => {
+      make(countries, "country-" + name, name, country === name, null, () => {
         country = country === name ? "all" : name;
         render();
       });
     });
 
     const grapes = group("Grape");
+    const label = document.createElement("label");
+    label.className = "col-select-label";
+    const sr = document.createElement("span");
+    sr.className = "col-sr-only";
+    sr.textContent = "Filter by grape";
+    const select = document.createElement("select");
+    select.id = "cellar-grape";
+    select.className = "col-select";
+    select.dataset.focus = "wine-grape";
+    const first = document.createElement("option");
+    first.value = "all";
+    first.textContent = "All grapes (" + GRAPE_CHIPS.length + ")";
+    select.appendChild(first);
     GRAPE_CHIPS.forEach((name) => {
-      make(grapes, name, name, grape === name, null, () => {
-        grape = grape === name ? "all" : name;
-        render();
-      });
+      const option = document.createElement("option");
+      option.value = name;
+      const n = bottles.filter((b) => b.grapeList.includes(name)).length;
+      option.textContent = name + " (" + n + ")";
+      select.appendChild(option);
     });
+    select.value = grape;
+    select.addEventListener("change", () => {
+      grape = select.value;
+      render();
+    });
+    label.appendChild(sr);
+    label.appendChild(select);
+    grapes.appendChild(label);
+
+    const done = document.createElement("div");
+    done.className = "col-filter-done";
+    const doneBtn = document.createElement("button");
+    doneBtn.type = "button";
+    doneBtn.className = "col-button";
+    doneBtn.textContent = "Done";
+    doneBtn.addEventListener("click", () => {
+      filtersOpen = false;
+      syncFiltersToggle();
+      toggleEl.focus();
+    });
+    done.appendChild(doneBtn);
+    chipsEl.appendChild(done);
+
+    const active = [];
+    if (type !== "all") active.push(["type", TYPE_LABELS[type] || type, () => { type = "all"; }]);
+    if (country !== "all") active.push(["country", country, () => { country = "all"; }]);
+    if (grape !== "all") active.push(["grape", grape, () => { grape = "all"; }]);
+    activeEl.hidden = !active.length;
+    active.forEach(([key, text, clear]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "col-active__chip";
+      btn.dataset.focus = "wine-active-" + key;
+      btn.textContent = text + " ×";
+      btn.setAttribute("aria-label", "Remove filter: " + text);
+      btn.addEventListener("click", () => {
+        clear();
+        render();
+        toggleEl.focus({ preventScroll: true });
+      });
+      activeEl.appendChild(btn);
+    });
+  }
+
+  function displayName(b) {
+    const name = String(b.wine_name || "").trim();
+    const producer = String(b.producer || "").trim();
+    if (producer && fold(name.slice(0, producer.length)) === fold(producer)) {
+      const rest = name.slice(producer.length);
+      if (/^\s+\S/.test(rest)) return rest.trim();
+    }
+    return name;
   }
 
   function rowHtml(b) {
@@ -318,6 +414,7 @@
     const windowText = drinkWindow(b);
     const drink = drinkStatus(b);
     const place = placeLine(b);
+    const showPlace = Boolean(place) && !(sortBy === "region" && !subregionOf(b));
     const open = openId === b._id;
     const typeLabel = TYPE_LABELS[typeOf(b)] || "";
     const meta = [typeLabel, b.grapeList.join(", ") || b.grapes || "", b.size || ""].filter(Boolean).join(" · ");
@@ -327,15 +424,19 @@
       if (special && special !== "domaine" && SPECIAL_LABELS[special]) {
         bits.push('<span class="cellar-badge cellar-badge--' + esc(special) + '">' + esc(SPECIAL_LABELS[special]) + "</span>");
       }
+      const location = [subregionOf(b), b.region || "", b.country || ""].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(", ");
       detail =
-        '<div class="cellar-row__detail">' +
+        '<div class="cellar-row__detail" id="wine-detail-' + b._id + '">' +
         (bits.length ? '<div class="cellar-card__badges">' + bits.join("") + "</div>" : "") +
         (b.story ? '<p class="cellar-row__story">' + esc(b.story) + "</p>" : "") +
+        '<p class="cellar-row__full">' + esc(String(b.wine_name || b.producer || "").trim()) + "</p>" +
+        (location ? '<p class="cellar-row__meta">' + esc(location) + "</p>" : "") +
         (meta ? '<p class="cellar-row__meta">' + esc(meta) + "</p>" : "") +
+        (windowText && b.drink_start && b.drink_end ? '<p class="cellar-row__meta">Drink window: ' + esc(windowText) + "</p>" : "") +
         "</div>";
     }
     return (
-      '<div class="cellar-item' +
+      '<div class="cellar-item col-card' +
       (open ? " is-open" : "") +
       (special === "vault" ? " is-vault" : "") +
       '">' +
@@ -343,21 +444,25 @@
       b._id +
       '" aria-expanded="' +
       (open ? "true" : "false") +
+      '" data-focus="wine-row-' + b._id +
+      (open ? '" aria-controls="wine-detail-' + b._id : "") +
       '">' +
       '<span class="cellar-row__vintage">' +
       vintage +
       "</span>" +
       '<span class="cellar-row__main">' +
       '<span class="cellar-row__producer">' +
+      '<span class="cellar-row__mobile-vintage">' + vintage + '</span> ' +
       esc(b.producer || "") +
       "</span>" +
-      (b.wine_name ? '<span class="cellar-row__name">' + esc(b.wine_name) + "</span>" : "") +
+      (b.wine_name ? '<span class="cellar-row__name">' + esc(displayName(b)) + "</span>" : "") +
+      (showPlace ? '<span class="cellar-row__origin">' + esc(place) + "</span>" : "") +
       "</span>" +
-      '<span class="cellar-row__place">' +
-      esc(place) +
+      '<span class="cellar-row__place' + (showPlace ? "" : " is-redundant") + '">' +
+      (showPlace ? esc(place) : "") +
       "</span>" +
       '<span class="cellar-row__qty">' +
-      (qty > 1 ? "×" + qty : "") +
+      ui.plural(qty, "bottle", "bottles") +
       "</span>" +
       '<span class="cellar-row__drink">' +
       '<span class="cellar-row__status cellar-row__status--' +
@@ -397,7 +502,23 @@
     }
 
     if (!vis.length) {
-      gridEl.innerHTML = '<p class="cellar-empty">Nothing matches.</p>';
+      const empty = ui.emptyNode("No wines match your search and filters.", [{
+        label: "Clear search and filters",
+        run: () => {
+          status = "all";
+          type = "all";
+          country = "all";
+          grape = "all";
+          query = "";
+          searchEl.value = "";
+          ui.syncSearch(searchEl);
+          render();
+          searchEl.focus();
+        },
+      }]);
+      empty.classList.add("cellar-empty");
+      gridEl.innerHTML = "";
+      gridEl.appendChild(empty);
       return;
     }
 
@@ -477,10 +598,18 @@
       });
       if (lastCountry !== null) html += "</section>";
     }
-    if (!filtered) {
-      html += '<p class="cellar-note">Not a live dump. Swap the CSV when InVintory is back.</p>';
-    }
     gridEl.innerHTML = html;
+    gridEl.querySelectorAll(".cellar-section").forEach((section) => {
+      const heading = section.querySelector(".cellar-section__country");
+      let n = 0;
+      section.querySelectorAll(".cellar-row").forEach((row) => { n += qtyOf(bottles[Number(row.dataset.id)]); });
+      heading.classList.add("col-section-heading");
+      const count = document.createElement("span");
+      count.className = "col-heading-count";
+      count.textContent = ui.plural(n, "bottle", "bottles");
+      heading.appendChild(document.createTextNode(" "));
+      heading.appendChild(count);
+    });
   }
 
   function activeFilterCount() {
@@ -501,9 +630,11 @@
   }
 
   function render() {
-    renderChips();
-    renderGrid();
-    syncFiltersToggle();
+    ui.renderPreservingFocus(() => {
+      renderChips();
+      renderGrid();
+      syncFiltersToggle();
+    });
   }
 
   toggleEl.addEventListener("click", () => {
@@ -516,7 +647,7 @@
     if (!row) return;
     const id = Number(row.dataset.id);
     openId = openId === id ? null : id;
-    renderGrid();
+    ui.renderPreservingFocus(renderGrid);
   });
 
   searchEl.addEventListener("input", () => {

@@ -3,7 +3,7 @@
 <head>
     <title>{{ .Title }} · Andrew Sail</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
       (function () {
         var key = "andrewsail-map-theme";
@@ -16,51 +16,50 @@
       })();
     </script>
     <link rel="canonical" href="{{ .Permalink }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ "css/collection-fonts.css" | relURL }}" />
+    <link href="{{ "vendor/maplibre-gl-4.7.1/maplibre-gl.css" | relURL }}" rel="stylesheet" />
     <link rel="stylesheet" href="{{ "css/airports-map.css" | relURL }}" />
+    <link rel="stylesheet" href="{{ "css/collection.css" | relURL }}" />
     {{ template "_internal/google_analytics.html" . }}
 </head>
-<body class="map-page">
+<body class="map-page collection-page">
     <div class="map-app">
-        <aside class="map-panel">
+        <div class="map-panel">
             <header class="map-panel__top">
-                <div class="map-panel__brand">
-                    <a class="map-home" href="{{ "/" | relURL }}">Andrew Sail</a>
-                    <button type="button" class="map-theme" id="map-theme" aria-label="Switch to light mode">
-                        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
-                            <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M12 3v1.5M12 19.5V21M4.93 4.93l1.06 1.06M18.01 18.01l1.06 1.06M3 12h1.5M19.5 12H21M4.93 19.07l1.06-1.06M18.01 5.99l1.06-1.06"/>
-                        </svg>
-                        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M15.5 4.2A8.2 8.2 0 1 0 19.8 15 6.4 6.4 0 0 1 15.5 4.2z"/>
-                        </svg>
-                    </button>
-                </div>
+                {{ partial "collection-brand.html" . }}
                 <h1>Airports</h1>
-                <p class="map-lede">Every field I've flown into as a PPL. Click a pin or a name.</p>
-                <div class="map-search">
-                    <input id="map-filter" type="search" placeholder="Search the list" autocomplete="off" />
-                </div>
-                <div class="map-chips" id="map-chips"></div>
+                <p class="map-lede">Every field I've flown into as a PPL.</p>
+                {{ partial "collection-search.html" (dict "id" "map-filter" "label" "Search airports" "controls" "map-list") }}
+                <div class="map-chips" id="map-chips" role="group" aria-label="Filter airports by region"></div>
             </header>
-            <div class="map-list" id="map-list"></div>
-        </aside>
+            <main class="map-list" id="map-results">
+                <div class="col-results">
+                    <h2 id="map-region" class="col-sr-only">New England</h2>
+                    <p id="map-count" role="status" aria-live="polite"></p>
+                </div>
+                <div id="map-list" class="col-list"></div>
+            </main>
+        </div>
         <div class="map-stage">
             <div id="map"></div>
+            <div class="map-tools">
+                <button type="button" class="col-button chip-sectional is-on" id="map-sectional" aria-pressed="true" title="FAA VFR sectional (NY / Montreal / Halifax)">Sectional</button>
+                <button type="button" class="col-button" id="map-overview" hidden>Back to overview</button>
+            </div>
+            <div class="map-status" id="map-status" role="status">Loading map…</div>
             <div class="map-legend">
-                <span><i class="dot home"></i> Home</span>
-                <span><i class="dot"></i> The rest</span>
+                <span><i class="dot home"></i> Home field</span>
+                <span><i class="dot"></i> Other airports</span>
             </div>
         </div>
     </div>
-    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="{{ "vendor/maplibre-gl-4.7.1/maplibre-gl.js" | relURL }}"></script>
     <script>
       window.AIRPORTS = {{ (index .Site.Data "airports") | jsonify | safeJS }};
     </script>
     <script src="{{ "js/map-theme.js" | relURL }}"></script>
-    <script src="{{ "js/airports-map.js" | relURL }}"></script>
+    <script src="{{ "js/collection.js" | relURL }}"></script>
+    <script src="{{ "js/airports-map.js" | relURL }}?v=collection1"></script>
+    <noscript><p class="col-noscript">Enable JavaScript to browse and search the airports.</p></noscript>
 </body>
 </html>
