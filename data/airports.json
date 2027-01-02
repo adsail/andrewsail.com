@@ -144,6 +144,17 @@
       "landings": 1,
       "source": "logbook",
       "home": false
+    },
+    {
+      "ident": "KBXM",
+      "name": "Brunswick Executive",
+      "city": "Brunswick",
+      "state": "ME",
+      "lat": 43.8922,
+      "lng": -69.938599,
+      "landings": 1,
+      "source": "logbook",
+      "home": false
     }
   ]
 }
