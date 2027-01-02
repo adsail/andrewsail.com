@@ -69,15 +69,39 @@ function open(data = DATA, { storage = {} } = {}) {
       for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
     },
   });
+  dom.window.eval(readFileSync(resolve(SITE, "js/collection.js"), "utf8"));
   dom.window.eval(SCRIPT);
   const doc = dom.window.document;
   const $ = (s) => doc.querySelector(s);
-  const groups = () => [...doc.querySelectorAll("#cellar-chips .map-chip-group")];
+  const groups = () => [...doc.querySelectorAll("#cellar-chips .map-chip-group, #cellar-quick .map-chip-group")];
   const group = (label) => groups().find((g) => g.querySelector(".map-chip-group__label").textContent === label);
-  const chips = (label) => [...group(label).querySelectorAll("button")];
+  const labelOf = (b) => [...b.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains("col-chip-count"))).map((n) => n.textContent).join("").trim();
+  const chips = (label) => {
+    if (label === "Grape") {
+      return [...doc.querySelectorAll("#cellar-grape option")].filter((o) => o.value !== "all").map((o) => {
+        const selected = doc.querySelector("#cellar-grape").value === o.value;
+        return {
+          value: o.value,
+          textContent: o.value,
+          classList: { contains: (c) => c === "is-on" && selected },
+          click: () => {
+            const select = doc.querySelector("#cellar-grape");
+            select.value = select.value === o.value ? "all" : o.value;
+            select.dispatchEvent(new dom.window.Event("change"));
+          },
+        };
+      });
+    }
+    return [...group(label).querySelectorAll("button")].map((b) => ({
+      element: b,
+      get textContent() { return labelOf(b); },
+      classList: b.classList,
+      click: () => b.click(),
+    }));
+  };
   const chip = (label, text) => {
     const c = chips(label).find((b) => b.textContent === text);
-    assert.ok(c, `chip "${text}" missing from "${label}"`);
+    assert.ok(c, "chip missing from " + label + ": " + text);
     return c;
   };
   const shownData = dom.window.CELLAR;
@@ -88,7 +112,7 @@ function open(data = DATA, { storage = {} } = {}) {
     search(q) { const el = $("#cellar-filter"); el.value = q; el.dispatchEvent(new dom.window.Event("input")); },
     sort(v) { const el = $("#cellar-sort"); el.value = v; el.dispatchEvent(new dom.window.Event("change")); },
     count: () => $("#cellar-count").textContent,
-    headings: () => [...doc.querySelectorAll("#cellar-grid .cellar-section__country")].map((h) => h.textContent),
+    headings: () => [...doc.querySelectorAll("#cellar-grid .cellar-section__country")].map((h) => h.firstChild.textContent),
   };
   return page;
 }
@@ -134,7 +158,7 @@ test("Ready now and Hold agree with the badge on each row", () => {
   const p = open();
   p.click("The rack", "Ready now");
   const ready = [...p.doc.querySelectorAll(".cellar-row__status")].map((s) => s.textContent);
-  assert.ok(ready.length && ready.every((t) => t === "Drink"), "Ready now rows all say Drink");
+  assert.ok(ready.length && ready.every((t) => t === "Ready now"), "Ready now rows all say Drink");
   p.click("The rack", "Hold");
   const hold = [...p.doc.querySelectorAll(".cellar-row__status")].map((s) => s.textContent);
   assert.ok(hold.length && hold.every((t) => t === "Hold"), "Hold rows all say Hold");
@@ -165,7 +189,7 @@ test("each type chip filters by wine type", () => {
     p.click("Type", text);
     const want = DATA.filter((b) => String(b.wine_type).toLowerCase() === id);
     if (want.length) expectShown(p, want, `type ${text}`);
-    else assert.equal(p.$("#cellar-grid").textContent, "Nothing matches.");
+    else assert.equal(p.$("#cellar-grid .col-empty p").textContent, "No wines match your search and filters.");
     p.click("Type", text);
   }
 });
@@ -208,7 +232,7 @@ test("status x type combinations intersect", () => {
       const want = DATA.filter((b) => STATUS[sid](b) && b.wine_type === tid);
       if (want.length) expectShown(p, want, `${stext} + ${ttext}`);
       else {
-        assert.equal(p.$("#cellar-grid").textContent, "Nothing matches.", `${stext} + ${ttext} empty state`);
+        assert.equal(p.$("#cellar-grid .col-empty p").textContent, "No wines match your search and filters.", `${stext} + ${ttext} empty state`);
         assert.equal(p.count(), label(0, DATA.length, 0));
       }
       p.click("The rack", "All");
@@ -247,7 +271,7 @@ test("search is case-, accent- and whitespace-insensitive and covers vintage and
     expectShown(p, want, `search "${q}"`);
   }
   p.search("zzzz-no-such-wine");
-  assert.equal(p.$("#cellar-grid").textContent, "Nothing matches.");
+  assert.equal(p.$("#cellar-grid .col-empty p").textContent, "No wines match your search and filters.");
   assert.equal(p.count(), label(0, DATA.length, 0));
 });
 
@@ -293,4 +317,22 @@ test("rows expand to show details and collapse again", () => {
   assert.ok(!/, Red$|Blend/.test(opened.textContent), "meta has no generic blend label");
   p.doc.querySelector(".cellar-item.is-open .cellar-row").click();
   assert.equal(p.doc.querySelector(".cellar-item.is-open"), null);
+});
+
+test("empty results can be cleared and keyboard focus survives rerendering", () => {
+  const p = open();
+  const chip = p.doc.querySelector(".chip-ready");
+  chip.focus();
+  chip.click();
+  assert.equal(p.doc.activeElement.dataset.focus, "wine-status-ready");
+  const row = p.doc.querySelector(".cellar-row");
+  const key = row.dataset.focus;
+  row.focus();
+  row.click();
+  assert.equal(p.doc.activeElement.dataset.focus, key);
+  p.search("zzzz-no-such-wine");
+  p.doc.querySelector(".col-empty button").click();
+  sameSet(p.rows(), DATA);
+  assert.equal(p.$("#cellar-filter").value, "");
+  assert.equal(p.doc.activeElement, p.$("#cellar-filter"));
 });

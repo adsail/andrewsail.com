@@ -1,0 +1,627 @@
+
+/* Shared collection components for airports and the cellar. */
+body.collection-page {
+  --muted: rgba(244, 239, 230, 0.78);
+  --line: rgba(244, 239, 230, 0.18);
+  --control-line: rgba(244, 239, 230, 0.42);
+  --surface: #111318;
+  --focus: #f0c987;
+  --badge: rgba(244, 239, 230, 0.08);
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --radius: 12px;
+  font-size: var(--text-base);
+}
+[data-theme="light"] body.collection-page {
+  --ink: #1b1712;
+  --muted: #554c42;
+  --gold: #805512;
+  --line: rgba(27, 23, 18, 0.18);
+  --control-line: rgba(27, 23, 18, 0.48);
+  --surface: #fffaf2;
+  --panel: rgba(255, 250, 242, 0.96);
+  --focus: #704800;
+  --badge: rgba(27, 23, 18, 0.06);
+  --drink: #205e36;
+  --drink-bg: #e4f0e6;
+  --hold: #754c0c;
+  --hold-bg: #f4e8cf;
+  --past: #96372f;
+  --past-bg: #f8e4df;
+}
+body.collection-page [hidden] { display: none !important; }
+body.collection-page :is(a, button, input, select):focus-visible,
+body.collection-page :is(a, button, input, select):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.col-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+body.collection-page .col-brand {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-2); min-width: 0;
+}
+.col-breadcrumb, .col-brand__actions { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.col-breadcrumb > span { color: var(--muted); }
+body.collection-page .map-home,
+body.collection-page .col-cross {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--gold); text-decoration: none;
+  font-size: 13px; letter-spacing: .04em; text-transform: none;
+  white-space: nowrap;
+}
+body.collection-page .map-home { color: var(--ink); }
+body.collection-page :is(.map-home, .col-cross):hover { color: var(--gold); text-decoration: underline; }
+body.collection-page .map-theme {
+  width: 44px; height: 44px; flex: 0 0 44px; margin: 0;
+  border-color: var(--control-line); color: var(--ink);
+}
+body.collection-page .map-theme:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+body.collection-page h1,
+body.collection-page .cellar-heading h1 {
+  font-family: Fraunces, Georgia, serif; font-size: 32px; font-weight: 500;
+  line-height: 1.15; margin: var(--sp-2) 0;
+}
+body.collection-page .map-panel__top { padding: 12px 24px 12px; }
+body.collection-page .map-lede { margin: 0 0 16px; font-size: 14px; }
+
+body.collection-page .map-search { position: relative; min-width: 0; }
+body.collection-page .map-search input {
+  width: 100%; max-width: none; min-height: 44px; height: 44px;
+  padding: 8px 44px 8px 40px;
+  background: var(--search-bg); border: 1px solid var(--control-line);
+  border-radius: 999px; color: var(--ink);
+  font: inherit; font-size: 16px;
+}
+body.collection-page .map-search input::-webkit-search-cancel-button { display: none; }
+body.collection-page .map-search input::placeholder { color: var(--muted); opacity: 1; }
+.col-search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; color: var(--muted); pointer-events: none;
+}
+body.collection-page .col-search-clear {
+  position: absolute; right: 0; top: 0; width: 44px; height: 44px;
+  border: 0; background: transparent; color: var(--ink);
+  font-size: 22px; border-radius: 999px; cursor: pointer;
+}
+
+body.collection-page .map-chips {
+  display: flex; flex-direction: row; flex-wrap: wrap;
+  gap: var(--sp-2); margin: 12px 0 0; padding: 3px;
+  overflow: visible;
+}
+body.collection-page .map-chips button,
+body.collection-page .col-button,
+body.collection-page .cellar-filters-toggle,
+body.collection-page .cellar-sort select,
+body.collection-page .col-select,
+body.collection-page .col-active__chip {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 6px 12px;
+  border: 1px solid var(--control-line); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 500;
+  letter-spacing: 0; text-transform: none; line-height: 1.2;
+  cursor: pointer; white-space: nowrap;
+}
+body.collection-page :is(.map-chips button, .col-button, .cellar-filters-toggle, .col-active__chip):hover {
+  background: var(--card-hover); border-color: var(--gold); color: var(--ink);
+}
+body.collection-page :is(.map-chips button.is-on, .chip-sectional.is-on, .cellar-filters-toggle.is-on),
+body.collection-page :is(.map-chips button.is-on, .chip-sectional.is-on, .cellar-filters-toggle.is-on):hover {
+  background: var(--ink); border-color: var(--ink); color: var(--bg);
+}
+.col-chip-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 400;
+}
+body.collection-page :is(.cellar-sort select, .col-select) {
+  display: inline-block;
+  background-color: var(--surface);
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 20px, calc(100% - 11px) 20px;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  padding-right: 30px;
+}
+body.collection-page .cellar-sort {
+  gap: 8px; font-size: 13px; letter-spacing: 0; text-transform: none;
+}
+body.collection-page .col-select-label, body.collection-page .col-select { width: 100%; }
+
+.col-results, body.collection-page .col-section-heading {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 4px 12px;
+}
+.col-results { padding: 8px 0 12px; }
+.col-results h2, body.collection-page .col-section-heading {
+  font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 500;
+  line-height: 1.25; color: var(--ink);
+}
+.col-results p, body.collection-page .cellar-count, .col-heading-count {
+  margin: 0; font-family: Outfit, system-ui, sans-serif;
+  font-size: 13px; font-weight: 400; letter-spacing: 0;
+  text-transform: none; color: var(--muted); white-space: normal;
+}
+body.collection-page .map-list { padding: 8px 24px 32px; }
+.col-list > .map-card, body.collection-page .cellar-item { margin: 0 0 8px; }
+body.collection-page .col-card {
+  display: block; width: 100%; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); color: var(--ink);
+  text-align: left;
+}
+body.collection-page .map-card {
+  padding: 12px 16px;
+  scroll-margin-top: 12px;
+}
+body.collection-page .map-card:hover,
+body.collection-page .map-card.is-active,
+body.collection-page .cellar-row:hover,
+body.collection-page .cellar-item.is-open .cellar-row { background: var(--card-hover); }
+body.collection-page .map-card.is-active,
+body.collection-page .cellar-item.is-open { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+body.collection-page .map-card:focus-visible,
+body.collection-page .cellar-row:focus-visible { outline-offset: -4px; border-radius: var(--radius); }
+body.collection-page .map-card__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.map-card__body { display: block; min-width: 0; }
+body.collection-page .map-card__ident {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0 0 4px; font-size: 13px; letter-spacing: .04em; text-transform: none;
+}
+.col-kicker { font-weight: 600; }
+body.collection-page .map-card__name,
+body.collection-page .cellar-row__producer {
+  display: block; margin: 0;
+  font-family: Fraunces, Georgia, serif; font-size: 18px;
+  font-weight: 500; line-height: 1.25;
+}
+body.collection-page .map-card__meta,
+body.collection-page .cellar-row__name,
+body.collection-page .cellar-row__place {
+  display: block; margin: 2px 0 0;
+  font-size: 14px; line-height: 1.4; color: var(--muted);
+  letter-spacing: 0; text-transform: none;
+  white-space: normal; overflow: visible; overflow-wrap: anywhere;
+}
+body.collection-page .cellar-row__place.is-redundant { display: none; }
+body.collection-page :is(.map-card__count, .cellar-row__qty, .col-badge, .cellar-row__status) {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; min-width: 0; padding: 4px 8px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--badge); color: var(--ink);
+  font-family: Outfit, system-ui, sans-serif; font-size: 12px;
+  font-weight: 500; line-height: 1.3; letter-spacing: 0;
+  text-transform: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+body.collection-page .col-badge--home {
+  padding: 1px 7px; color: var(--gold); border-color: var(--gold);
+  background: transparent;
+}
+body.collection-page .cellar-row__status--drink { color: var(--drink); background: var(--drink-bg); border-color: transparent; }
+body.collection-page .cellar-row__status--hold { color: var(--hold); background: var(--hold-bg); border-color: transparent; }
+body.collection-page .cellar-row__status--past { color: var(--past); background: var(--past-bg); border-color: transparent; }
+
+body.collection-page .cellar-top__inner {
+  max-width: 1100px; padding: 8px 24px 12px;
+}
+body.collection-page .cellar-grid { max-width: 1100px; padding: 8px 24px 56px; }
+body.collection-page .cellar-heading {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto auto;
+  gap: 8px 16px; align-items: center; margin-top: 4px;
+}
+body.collection-page .cellar-heading h1 { margin: 0; }
+body.collection-page .map-chips.col-quick { margin-top: 12px; }
+body.collection-page #cellar-chips {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px; max-height: 48dvh; overflow: auto;
+  padding: 16px 3px 3px; border-top: 1px solid var(--line); margin-top: 8px;
+}
+body.collection-page #cellar-chips .map-chip-group:nth-child(2) { grid-row: span 2; }
+body.collection-page #cellar-chips .map-chip-group__label {
+  margin: 0 0 8px; padding: 0; font-size: 13px;
+  letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+body.collection-page .map-chip-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 3px; overflow: visible; }
+.col-filter-done { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+.col-active { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 3px; }
+body.collection-page .col-active__chip { border-color: var(--gold); color: var(--ink); }
+
+body.collection-page .cellar-section { margin: 0 0 32px; }
+body.collection-page .col-section-heading { margin: 8px 0 12px; }
+body.collection-page .cellar-section__region {
+  margin: 16px 0 8px; font-size: 13px; font-weight: 500;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+body.collection-page .cellar-section .cellar-item:first-of-type { border-top: 1px solid var(--line); }
+body.collection-page .cellar-row {
+  grid-template-columns: 48px minmax(0, 1fr) auto 88px 190px 12px;
+  gap: 4px 12px; padding: 12px 16px; min-height: 64px;
+}
+body.collection-page .cellar-row__vintage {
+  font-size: 13px; font-weight: 600; letter-spacing: .04em;
+}
+body.collection-page .cellar-row__main {
+  display: grid; grid-template-columns: minmax(120px, .8fr) minmax(0, 1.2fr);
+  gap: 2px 12px; align-items: baseline;
+}
+body.collection-page .cellar-row__name { margin: 0; }
+body.collection-page .cellar-row__place { margin: 0; max-width: 150px; }
+body.collection-page .cellar-row__drink {
+  display: flex; align-items: center; justify-content: flex-start;
+  gap: 8px; min-width: 0;
+}
+body.collection-page .cellar-row__window {
+  font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+body.collection-page .cellar-row__chevron { opacity: 1; }
+body.collection-page .cellar-row__detail { padding: 0 16px 16px 76px; }
+body.collection-page .cellar-row__full { margin: 8px 0; color: var(--ink); font-size: 14px; }
+body.collection-page .cellar-row__meta, body.collection-page .cellar-row__story { font-size: 14px; }
+
+body.collection-page .col-empty, body.collection-page .cellar-empty {
+  margin: 0; padding: 24px 16px;
+  border: 1px dashed var(--control-line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); font-size: 14px;
+  text-align: center; overflow-wrap: anywhere;
+}
+.col-empty p { margin: 0 0 16px; line-height: 1.5; }
+.col-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+body.collection-page .col-empty .col-button { white-space: normal; }
+.col-noscript { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; padding: 16px; margin: 0; background: var(--bg); color: var(--ink); }
+
+.map-tools { position: absolute; top: 12px; left: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100% - 80px); }
+body.collection-page .map-tools .col-button { background: var(--legend-bg); backdrop-filter: blur(12px); }
+body.collection-page .map-tools .col-button.is-on { background: var(--ink); color: var(--bg); }
+body.collection-page .map-tools .col-button::before { display: none; }
+body.collection-page .map-tools #map-sectional.is-on::before {
+  content: "✓"; display: inline; margin-right: 0;
+}
+.map-status {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 56px 16px 40px;
+  background: var(--bg); color: var(--ink); text-align: center;
+}
+.map-status.is-error { z-index: 3; }
+body.collection-page .map-legend {
+  font-size: 12px; letter-spacing: 0; text-transform: none;
+  color: var(--ink); gap: 12px;
+}
+body.collection-page .map-pin {
+  border: 0; padding: 0; background: transparent; font: inherit; cursor: pointer;
+}
+body.collection-page .map-pin__ident {
+  background: var(--popup-bg); color: var(--ink);
+  padding: 2px 5px; border-radius: 4px;
+  font-size: 11px; line-height: 1.2; letter-spacing: .04em;
+  text-shadow: none; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+body.collection-page .map-pin.home .map-pin__ident { color: var(--gold); border: 1px solid var(--gold); }
+body.collection-page .map-pin.is-active { z-index: 2; }
+body.collection-page .map-pin:focus-visible { outline: 3px solid #111; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; border-radius: 4px; }
+body.collection-page .maplibregl-popup-content { padding: 12px 40px 12px 14px !important; }
+body.collection-page .popup-meta { font-size: 12px; letter-spacing: .04em; }
+body.collection-page .popup-blurb { font-size: 13px; }
+body.collection-page .maplibregl-popup-close-button {
+  width: 36px; height: 36px; font-size: 22px; color: var(--ink);
+  right: 0; top: 0;
+}
+body.collection-page .maplibregl-ctrl-top-right .maplibregl-ctrl-group button {
+  width: 44px !important; height: 44px !important;
+}
+
+@media (min-width: 861px) {
+  body.collection-page .map-app { grid-template-columns: minmax(360px, 420px) 1fr; }
+}
+@media (max-width: 1100px) and (min-width: 861px) {
+  body.collection-page .cellar-row {
+    grid-template-columns: 40px minmax(0, 1fr) 80px 170px 12px;
+  }
+  body.collection-page .cellar-row__place { display: none; }
+}
+@media (max-width: 860px) {
+  body.collection-page .map-stage {
+    height: 36dvh; min-height: 240px;
+  }
+  body.collection-page .map-panel__top { padding: 4px 16px 8px; }
+  body.collection-page .cellar-top__inner { padding: 0 16px 8px; }
+  body.collection-page .col-brand { gap: 4px; }
+  body.collection-page .col-breadcrumb, body.collection-page .col-brand__actions { gap: 6px; }
+  body.collection-page .map-home, body.collection-page .col-cross { font-size: 12px; letter-spacing: 0; }
+  body.collection-page h1, body.collection-page .cellar-heading h1 { font-size: 26px; margin: 0 0 8px; }
+  body.collection-page .map-lede { font-size: 13px; margin-bottom: 12px; }
+  body.collection-page .map-panel { background: var(--bg); }
+  body.collection-page .map-list, body.collection-page .cellar-grid { padding: 4px 16px 40px; }
+  body.collection-page .map-chips { margin: 8px 0 0; padding: 3px 0; }
+  body.collection-page #map-chips { flex-wrap: wrap; gap: 6px; }
+  body.collection-page #map-chips button { padding-left: 10px; padding-right: 10px; }
+
+  body.collection-page .cellar-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px; margin-top: 0;
+  }
+  body.collection-page .cellar-heading h1 { grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
+  body.collection-page .cellar-heading .cellar-sort { grid-column: 2; grid-row: 1; }
+  body.collection-page .cellar-sort__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+  }
+  body.collection-page .cellar-heading .map-search { grid-column: 1 / -1; grid-row: 2; }
+  body.collection-page .cellar-top__inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px;
+  }
+  body.collection-page .cellar-top__inner > * { grid-column: 1 / -1; }
+  body.collection-page .map-chips.col-quick { grid-column: 1; align-self: end; gap: 4px; }
+  body.collection-page #cellar-quick .map-chip-row { gap: 4px; padding: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  body.collection-page #cellar-quick .map-chip-group { min-width: 0; max-width: 100%; }
+  body.collection-page #cellar-quick button { padding: 4px 8px; gap: 4px; }
+  body.collection-page .cellar-heading { display: grid; }
+
+  /* Keep the filter toggle next to the search field on phones. */
+  body.collection-page .cellar-heading .cellar-filters-toggle { grid-column: 2; grid-row: 2; }
+  body.collection-page .cellar-heading .map-search { grid-column: 1; }
+  body.collection-page #cellar-chips {
+    display: flex; flex-direction: column; gap: 12px;
+    max-height: 42dvh; overflow-y: auto; padding: 12px 2px;
+  }
+  body.collection-page .col-filter-done { position: sticky; bottom: 0; background: var(--panel); padding-top: 4px; }
+  body.collection-page .cellar-app { height: 100dvh; }
+  .col-results h2, body.collection-page .col-section-heading { font-size: 20px; }
+  body.collection-page .map-card, body.collection-page .cellar-row { scroll-margin-block: 8px; }
+  body.collection-page .cellar-row {
+    grid-template-columns: minmax(0, 1fr) auto 12px;
+    grid-template-areas:
+      "main qty chevron"
+      "vintage vintage vintage"
+      "place place place"
+      "drink drink drink";
+    gap: 4px 8px; padding: 12px;
+  }
+  body.collection-page .cellar-row__main { display: block; }
+  body.collection-page .cellar-row__vintage::before {
+    content: ""; 
+  }
+  body.collection-page .cellar-row__drink { justify-content: flex-start; margin-top: 4px; }
+  body.collection-page .cellar-row__detail { padding: 0 12px 12px; }
+
+  .map-tools { top: 10px; left: 10px; }
+  body.collection-page .map-legend { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 12px; }
+  body.collection-page .maplibregl-ctrl-bottom-right { max-width: 70%; font-size: 11px; }
+  body.collection-page .maplibregl-popup { max-width: calc(100vw - 24px); }
+}
+@media (max-width: 370px) {
+  body.collection-page .col-cross { display: none; }
+}
+
+/* Landing pages retain the Dimension layout. */
+body.collection-landing #bg::after {
+  background-image: var(--site-background);
+}
+body.collection-landing #header .content h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 40px;
+}
+body.collection-landing #header .content p {
+  font-family: Outfit, system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: .01em;
+  font-size: 15px;
+  line-height: 1.5;
+}
+body.collection-landing #header .content p.collection-summary {
+  margin-top: 8px;
+  color: #e0b36a;
+  font-size: 14px;
+}
+body.collection-landing #header nav ul {
+  border-radius: 999px;
+  overflow: hidden;
+}
+body.collection-landing #header nav a,
+body.collection-landing #header .collection-cross a {
+  font-family: Outfit, system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+body.collection-landing #header nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+}
+body.collection-landing #header .collection-cross {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+body.collection-landing #header .collection-cross::before { display: none; }
+body.collection-landing #header .collection-cross a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  border-bottom: 0;
+}
+body.collection-page a:focus-visible,
+body.collection-landing a:focus-visible {
+  outline: 3px solid #f0c987;
+  outline-offset: 3px;
+}
+[data-theme="light"] body.collection-landing #header { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.collection-page *,
+  body.collection-page *::before,
+  body.collection-page *::after,
+  body.collection-landing *,
+  body.collection-landing *::before,
+  body.collection-landing *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 860px) {
+  body.collection-landing #header .content { width: 100%; padding: 0; }
+  body.collection-landing #header .content h1 { font-size: 32px; }
+  body.collection-landing #header nav { min-width: 0; }
+  body.collection-page .cellar-row {
+    grid-template-columns: 40px minmax(0, 1fr) auto 10px;
+    grid-template-areas:
+      "vintage main qty chevron"
+      "vintage place place chevron"
+      "vintage drink drink chevron";
+    align-items: start;
+  }
+}
+
+/* Layout refinements after reviewing both viewport sizes. */
+body.collection-page .col-cross { display: inline-flex; gap: 5px; }
+body.collection-page .col-results { padding: 0 0 8px; justify-content: flex-start; }
+body.collection-page .map-card__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "ident count" "name name" "meta meta";
+  align-items: center;
+  gap: 2px 8px;
+}
+body.collection-page .map-card__body { display: contents; }
+body.collection-page .map-card__ident { grid-area: ident; margin: 0; }
+body.collection-page .map-card__count { grid-area: count; justify-self: end; }
+body.collection-page .map-card__name { grid-area: name; }
+body.collection-page .map-card__meta { grid-area: meta; margin: 0; }
+body.collection-page .map-card { padding: 10px 14px; }
+body.collection-page .map-pin__ident.is-colliding { visibility: hidden; }
+
+@media (min-width: 861px) {
+  body.collection-page .cellar-row {
+    grid-template-columns: 44px minmax(0, 1fr) 82px 190px 12px;
+    grid-template-areas: "vintage main qty drink chevron";
+    gap: 4px 12px;
+    padding: 10px 14px;
+    min-height: 52px;
+  }
+  body.collection-page .cellar-row__vintage { grid-area: vintage; }
+  body.collection-page .cellar-row__main { grid-area: main; }
+  body.collection-page .cellar-row__qty { grid-area: qty; }
+  body.collection-page .cellar-row__drink { grid-area: drink; }
+  body.collection-page .cellar-row__chevron { grid-area: chevron; }
+  body.collection-page .cellar-row__place:not(.is-redundant) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  /* Place detailed origin in the expanded card; keep rows aligned. */
+  body.collection-page .cellar-row__place { display: none; }
+  body.collection-page .cellar-row__detail { padding-left: 70px; }
+  body.collection-page .cellar-top__inner { padding-bottom: 8px; }
+  body.collection-page .map-chips.col-quick { margin-top: 8px; }
+  body.collection-page .cellar-section { margin-bottom: 24px; }
+  body.collection-page .cellar-section__region { margin: 12px 0 6px; }
+}
+@media (max-width: 860px) {
+  body.collection-page .map-stage { height: 34dvh; min-height: 240px; }
+  body.collection-page .cellar-top__inner { row-gap: 0; padding-bottom: 6px; }
+  body.collection-page .cellar-heading { margin-top: 4px; }
+  body.collection-page .col-brand { margin-bottom: 2px; }
+  body.collection-page .cellar-row {
+    grid-template-columns: minmax(0, 1fr) auto 10px;
+    grid-template-areas:
+      "main qty chevron"
+      "place place chevron"
+      "drink drink chevron";
+    padding: 10px 12px;
+    align-items: center;
+  }
+  body.collection-page .cellar-row__vintage { display: inline; margin-right: 8px; }
+  body.collection-page .cellar-row__detail { padding-left: 12px; }
+  body.collection-page .cellar-count { white-space: normal; }
+  body.collection-page .map-lede { margin-bottom: 8px; }
+  body.collection-page #map-chips { margin-top: 8px; }
+}
+
+/* The vintage is rendered with the drink window on narrow screens by the script. */
+
+.cellar-row__mobile-vintage { display: none; }
+body.collection-page .cellar-row__origin {
+  grid-column: 2; color: var(--muted); font-size: 13px;
+}
+body.collection-page .cellar-row__place { display: none !important; }
+@media (max-width: 860px) {
+  body.collection-page .cellar-row > .cellar-row__vintage { display: none; }
+  body.collection-page .cellar-row__mobile-vintage {
+    display: inline; margin-right: 6px;
+    font-family: Outfit, system-ui, sans-serif;
+    color: var(--gold); font-size: 13px; font-weight: 600;
+    vertical-align: 1px;
+  }
+  body.collection-page .cellar-row__drink { margin-top: 2px; }
+}
+
+/* Give result summaries breathing room below the controls. */
+body.collection-page .cellar-grid { padding-top: 12px; }
+@media (max-width: 860px) {
+  body.collection-page .cellar-row__chevron { align-self: start; margin-top: 8px; }
+}
+@media (max-width: 400px) {
+  body.collection-page .cellar-heading h1 { font-size: 24px; }
+}
+
+body.collection-page .maplibregl-popup { z-index: 3; }
+body.collection-page .col-cross { white-space: nowrap; }
+@media (max-width: 860px) {
+  /* When secondary filters are open, give their controls the space used by the quick filters. */
+  body.collection-page .cellar-top:has(#cellar-chips:not([hidden])) :is(.col-quick, .col-active) {
+    display: none;
+  }
+  body.collection-page #cellar-chips { max-height: 38dvh; }
+}
+@media (max-width: 370px) {
+  body.collection-page .col-cross { display: none !important; }
+}
+
+/* Refined dark, cream, and gold surfaces. */
+body.collection-page,
+body.collection-landing {
+  --surface: #12141a;
+  --line: rgba(244, 239, 230, 0.14);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --radius: 14px;
+}
+[data-theme="light"] body.collection-page,
+[data-theme="light"] body.collection-landing {
+  --bg: #f6f0e6;
+  --surface: #fffdf8;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 22px rgba(60, 42, 18, 0.08);
+  --radius: 14px;
+}
+body.collection-page .col-card {
+  box-shadow: var(--shadow);
+}
+body.collection-page h1,
+body.collection-page .cellar-heading h1 {
+  letter-spacing: -0.01em;
+}
+body.collection-page .map-card__ident .col-kicker,
+body.collection-page .cellar-row__vintage,
+body.collection-page .cellar-row__mobile-vintage {
+  letter-spacing: 0.08em;
+}
+body.collection-landing #header .content h1 { letter-spacing: -0.01em; }
+body.collection-landing #header .content p.collection-summary { min-height: 1.5em; }

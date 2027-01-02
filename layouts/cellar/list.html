@@ -1,6 +1,6 @@
 {{ partial "header.html" . }}
 
-<body class="is-preload">
+<body class="is-preload collection-landing">
 
     <!-- Wrapper -->
         <div id="wrapper">
@@ -8,9 +8,9 @@
             <!-- Header -->
                 <header id="header">
                     <div class="logo">
-                        <a href="/">
+                        <a href="/" aria-label="Andrew Sail home">
                             <span class="icon">
-                                <img src="{{ .Params.logo }}">
+                                <img src="{{ .Params.logo }}" alt="">
                             </span>
                         </a>
                     </div>
@@ -22,6 +22,8 @@
                                 {{ .Params.description }}
                             </p>
                             {{ end }}
+                            {{/* Counts load from the wine page so cellar syncs only change that page. */}}
+                            <p class="collection-summary" data-cellar-summary></p>
                         </div>
                     </div>
                     <nav>
@@ -41,6 +43,7 @@
                             {{ end }}
                         </ul>
                     </nav>
+                    <div class="collection-cross"><a href="/">Andrew Sail home</a><a href="/flying/">Flying →</a></div>
                 </header>
 
             <!-- Main -->
@@ -67,6 +70,7 @@
     <!-- BG -->
     <div id="bg"></div>
 
+<script src="{{ "js/cellar-summary.js" | relURL }}"></script>
 </body>
 
 {{ partial "footer.html" .}}
